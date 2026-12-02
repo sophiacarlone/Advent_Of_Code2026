@@ -23,7 +23,7 @@ values = map.values()
 print(map)
 
 pairs = map.items()
-sorted_map = dict(sorted(pairs, key=lambda pairs : pairs[1]))
+sorted_map = dict(sorted(pairs, key=lambda pairs : pairs[1], reverse=True))
 print(sorted_map)
 
 a = int(sorted_map.popitem()[0])
