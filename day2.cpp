@@ -63,15 +63,51 @@ int main(){
     if(in.fail()) exit(0);
 
     char input;
+    string new_instructions = ""; //for part 2
+    // is this smart or cheating?
+    string r_string;
+    string v_string;
+    string b_string;
+    string g_string;
+    string y_string;
+    string o_string;
 
     int answer = 0; 
 
     while(in.get(input)){
 
-        answer += l.find(input);
+        // answer += l.find(input);
 
-        // cout << input << " " << l.find(input) << endl;
+        switch(input){
+        case ('r'):
+            r_string += input;
+            break;
+        case ('o'):
+            o_string += input;
+            break;
+        case ('y'):
+            y_string += input;
+            break;
+        case ('g'):
+            g_string += input;
+            break;
+        case ('b'):
+            b_string += input;
+            break;
+        case ('v'):
+            v_string += input;
+            break;
+        default:
+            break;
+        }
+    }
 
+    new_instructions = r_string + v_string + b_string + g_string + y_string + o_string;
+
+    cout << new_instructions << endl;
+
+    for (char c : new_instructions){
+        answer += l.find(c);
     }
 
     in.close();
